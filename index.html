@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arco Transfer — NCC</title>
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, premium, personal — a chauffeur who knows every curve of the Garda road
+   IDEA: a travel poster of the lake and the Dolomites, read as you scroll down the road
+   PICTURE: full-bleed photography of the black van on the cliff road, then snow, then cabin
+   COLOUR and TYPE: brand red #C51F0B on near-black, white ink; Unbounded (wide, like the logo) + Manrope
+   LAYOUT: cinematic hero, booking form, horizontal airport rail, parallax bands, quiet footer */
+:root{color-scheme:dark;--bg:#0D0D0E;--bg2:#161617;--line:#2B2B2E;--ink:#F5F5F4;--mute:#B4B4B7;--acc:#C51F0B;--acc2:#E0321A;--accT:#F2583F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.6vw,46px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,128px) 0}
+.k{color:var(--accT);font-weight:700;font-size:15px;margin:0 0 14px}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:800;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:var(--acc);color:#fff}.b1:hover{background:var(--acc2)}
+.b2{border-color:rgba(237,230,218,.35);color:var(--ink);background:rgba(13,13,14,.35);backdrop-filter:blur(8px)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.s{background:rgba(13,13,14,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:76px;flex-wrap:wrap}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1.1;margin-right:auto}
+.logo img{height:40px;width:auto;display:block}
+.logo span{font-size:12px;color:var(--mute)}
+.links{display:flex;gap:22px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:34px}
+.lang button.on{background:var(--ink);color:var(--bg)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:980px){.links{display:none}}
+@media(max-width:560px){.nav .btn{display:none}}
+</style>
+<header class="nav" id="nav"><div class="wrap">
+<a class="logo" href="#top"><img src="img/logo.png" alt="Arco Transfer"></a>
+<nav class="links"><a href="#servizi" data-k="n1">Servizi</a><a href="#aeroporti" data-k="n2">Aeroporti</a><a href="#sci" data-k="n3">Sci</a><a href="#comfort" data-k="n4">Comfort</a><a href="#contatti" data-k="n5">Contatti</a></nav>
+<div class="lang" role="group" aria-label="Lingua"><button data-l="it" class="on">IT</button><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+<a class="btn b1" href="#prenota" data-k="cta">Prenota</a>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero .bg{position:absolute;inset:-6% 0 0;background:url(img/hero.jpg) center 60%/cover;transform:scale(1.14);will-change:transform;animation:zoom 2.6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes zoom{to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,14,.7) 0%,rgba(13,13,14,.05) 34%,rgba(13,13,14,.25) 60%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vh,88px);padding-top:120px}
+.hero h1{font-size:clamp(40px,6vw,86px);max-width:14ch;line-height:1;text-transform:uppercase}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 i{display:block;font-style:normal;transform:translateY(105%);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.15s;font-weight:500;color:#DADADC}
+@keyframes up{to{transform:none}}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);max-width:560px;margin:22px 0 30px;color:#DADADC;opacity:0;animation:fade 1s .6s forwards}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fade 1s .8s forwards}
+@keyframes fade{to{opacity:1}}
+.trust{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:44px;padding-top:22px;border-top:2px solid var(--acc);font-size:15px;color:#DADADC}
+.trust b{color:var(--ink)}
+</style>
+<section class="hero" id="top">
+<div class="bg" id="heroBg" role="img" aria-label="Van Mercedes nero sulla strada panoramica sopra il Lago di Garda"></div>
+<div class="wrap">
+<h1><span><i data-k="h1a">Il tuo viaggio,</i></span><span><i data-k="h1b">senza pensieri.</i></span></h1>
+<p class="lead" data-k="lead">Transfer privati con autista dagli aeroporti di Verona, Venezia, Milano e Bergamo fino al Lago di Garda, alle Dolomiti e in tutta Italia. Puntuali, anche se il volo è in ritardo.</p>
+<div class="row"><a class="btn b1" href="#prenota" data-k="h_b1">Richiedi un preventivo</a><a class="btn b2" href="https://wa.me/393200651738">WhatsApp</a></div>
+<div class="trust"><span><b data-k="t1a">Licenza NCC</b> <span data-k="t1b">e assicurazione</span></span><span><b>500 000+ km</b> <span data-k="t2">di esperienza</span></span><span><b>24/7</b> <span data-k="t3">tutto l'anno</span></span></div>
+</div>
+</section>
+
+<style>
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg2)}
+.mq div{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite;font-family:Unbounded,sans-serif;font-size:22px;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.mq div span::after{content:"·";margin-left:48px;color:var(--acc)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.q{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.q form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,36px)}
+.q label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--mute)}
+.q input,.q textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:50px}
+.q input:focus,.q textarea:focus{border-color:var(--acc);outline:none}
+.q .w{grid-column:1/-1}
+.q button{grid-column:1/-1;justify-content:center;margin-top:6px}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:18px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps b{font-size:18px!important;width:44px;height:44px;border-radius:50%;border:1px solid var(--acc);color:var(--accT);display:grid;place-items:center;font-family:Unbounded,sans-serif;font-size:22px}
+@media(max-width:860px){.q{grid-template-columns:1fr}}
+@media(max-width:520px){.q form{grid-template-columns:1fr}}
+</style>
+<section class="band" id="prenota"><div class="wrap q">
+<div class="rv">
+<p class="k" data-k="q_k">Prenotazione</p>
+<h2 data-k="q_h">Dove possiamo portarti?</h2>
+<p class="mute" data-k="q_p">Scrivi percorso, data e numero di passeggeri. Ti rispondiamo con prezzo fisso e disponibilità, di solito entro 15 minuti.</p>
+<ol class="steps">
+<li><b>1</b><span data-k="s1">Invia la richiesta dal modulo o su WhatsApp.</span></li>
+<li><b>2</b><span data-k="s2">Ricevi un prezzo fisso: nessun supplemento per attesa o bagagli.</span></li>
+<li><b>3</b><span data-k="s3">L'autista segue il tuo volo e ti aspetta agli arrivi con il cartello.</span></li>
+</ol>
+</div>
+<form id="f" class="rv" novalidate>
+<label><span data-k="f_name">Nome</span><input name="name" autocomplete="name" required></label>
+<label><span data-k="f_phone">Telefono / WhatsApp</span><input name="phone" inputmode="tel" autocomplete="tel" placeholder="+39" required></label>
+<label><span data-k="f_from">Partenza</span><input name="from" data-p="p_from" placeholder="Aeroporto di Verona" required></label>
+<label><span data-k="f_to">Destinazione</span><input name="to" data-p="p_to" placeholder="Riva del Garda" required></label>
+<label><span data-k="f_date">Data</span><input name="date" type="date" required></label>
+<label><span data-k="f_time">Orario</span><input name="time" type="time" required></label>
+<label><span data-k="f_pax">Passeggeri</span><input name="pax" type="number" min="1" max="8" value="2"></label>
+<label><span data-k="f_flight">Volo (facoltativo)</span><input name="flight" placeholder="FR 1234"></label>
+<label class="w"><span data-k="f_notes">Note</span><textarea name="notes" rows="2" data-p="p_notes" placeholder="Seggiolino, sci, fermate…"></textarea></label>
+<button class="btn b1" type="submit" data-k="f_btn">Richiedi preventivo</button>
+</form>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-top:44px}
+.svc article{background:var(--bg);padding:32px 26px;transition:background .35s}
+.svc article:hover{background:var(--bg2)}
+.svc svg{width:34px;height:34px;stroke:var(--acc);fill:none;stroke-width:1.5;margin-bottom:18px}
+.svc h3{font-size:20px;margin-bottom:10px}
+@media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="servizi" style="padding-top:0"><div class="wrap">
+<h2 class="rv" data-k="sv_h">Più di un semplice transfer</h2>
+<div class="svc">
+<article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-6-2-3-6 2-6-6-2 1 4 6-5 2-2-2-2 1 3 4z"/></svg><h3 data-k="v1">Aeroporti</h3><p class="mute" data-k="v1p">Da e per Verona, Venezia, Milano, Bergamo, Bologna, Brescia e Firenze, anche all'estero.</p></article>
+<article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg><h3 data-k="v2">Località sciistiche</h3><p class="mute" data-k="v2p">Dalle piste delle Dolomiti all'aeroporto, con spazio per sci e snowboard.</p></article>
+<article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><h3 data-k="v3">Stazioni e città</h3><p class="mute" data-k="v3p">Stazioni di Verona, Milano e Venezia e tutte le grandi città italiane.</p></article>
+<article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3 data-k="v4">A disposizione</h3><p class="mute" data-k="v4p">Autista per eventi, cene, gite sul lago e viaggi con più tappe.</p></article>
+</div>
+</div></section>
+
+<style>
+.air{background:var(--bg2);border-block:1px solid var(--line)}
+.airh{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end;margin-bottom:36px}
+.ctl{display:flex;gap:10px}
+.ctl button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.ctl button:hover{border-color:var(--acc);color:var(--acc)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail article{flex:0 0 min(300px,80vw);scroll-snap-align:start;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,transform .3s}
+.rail article:hover{border-color:var(--acc);transform:translateY(-4px)}
+.rail .c{font-size:13px;font-weight:800;color:var(--accT)}
+.rail h3{font-size:21px}
+.rail .t{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.rail .t b{color:var(--ink);white-space:nowrap}
+</style>
+<section class="band air" id="aeroporti"><div class="wrap">
+<div class="airh"><div class="rv"><p class="k" data-k="a_k">Transfer aeroportuali</p><h2 data-k="a_h">Dall'arrivo al lago</h2></div>
+<div class="ctl"><button id="pv" aria-label="Precedente">←</button><button id="nx" aria-label="Successivo">→</button></div></div>
+<div class="rail" id="rail"></div>
+<p class="mute" style="font-size:14px;margin:18px 0 0" data-k="a_note">Tempi indicativi da Arco, senza traffico. Prezzo su richiesta.</p>
+</div></section>
+
+<style>
+.ski{position:relative;overflow:hidden;min-height:88svh;display:flex;align-items:center}
+.ski .bg{position:absolute;inset:-14% 0;background:url(img/dolomiti.jpg) center/cover;will-change:transform}
+.ski::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,14,.92) 0%,rgba(13,13,14,.55) 45%,rgba(13,13,14,.05) 80%)}
+.ski .wrap{position:relative;z-index:2;width:100%}
+.ski .box{max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px}
+.chips span{border:1px solid rgba(237,230,218,.3);background:rgba(13,13,14,.45);backdrop-filter:blur(6px);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600}
+</style>
+<section class="ski" id="sci">
+<div class="bg" id="skiBg" role="img" aria-label="Van nero su una strada innevata nelle Dolomiti al tramonto"></div>
+<div class="wrap"><div class="box rv">
+<p class="k" data-k="sk_k">Inverno nelle Dolomiti</p>
+<h2 data-k="sk_h">Dall'aereo alla pista, senza cambi</h2>
+<p data-k="sk_p" style="color:#DADADC">Ti prendiamo a Verona, Venezia, Milano o Bergamo e ti lasciamo davanti all'hotel. Spazio per sci e snowboard, seggiolini per bambini.</p>
+<div class="chips"><span>Madonna di Campiglio</span><span>Cortina d'Ampezzo</span><span>Val Gardena</span><span>Ortisei</span><span>Canazei</span><span>Val di Fiemme</span><span>Bormio</span><span>Livigno</span></div>
+<a class="btn b1" href="#prenota" data-k="sk_b">Prenota il transfer</a>
+</div></div>
+</section>
+
+<style>
+.cf{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center}
+.cf .ph{border-radius:28px;overflow:hidden;aspect-ratio:4/3;clip-path:inset(12% 12% 12% 12% round 28px);transition:clip-path .1s linear}
+.cf .ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12)}
+.feat{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.feat li{border:1px solid var(--line);border-radius:16px;padding:16px;font-weight:700;font-size:16px}
+.feat li small{display:block;font-weight:500;color:var(--mute);font-size:14px}
+@media(max-width:860px){.cf{grid-template-columns:1fr}}
+</style>
+<section class="band" id="comfort"><div class="wrap cf">
+<div class="ph" id="cfPh"><img src="img/luggage.jpg" alt="Autista che carica una valigia nel van Mercedes nero sul lungolago di Riva del Garda"></div>
+<div class="rv">
+<p class="k" data-k="c_k">Comfort e servizio</p>
+<h2 data-k="c_h">Ai bagagli pensiamo noi</h2>
+<p class="mute" data-k="c_p">L'autista carica valigie, sci e passeggini. Auto pulite e spaziose con sedili in pelle e acqua a bordo: tu sali e ti rilassi.</p>
+<ul class="feat">
+<li>Wi‑Fi<small data-k="c1">gratuito a bordo</small></li>
+<li><span data-k="c2a">Seggiolini</span><small data-k="c2">per bambini, gratis</small></li>
+<li>Visa · Mastercard<small data-k="c3">pagamento con carta</small></li>
+<li>24/7<small data-k="c4">anche di notte</small></li>
+</ul>
+</div>
+</div></section>
+
+<style>
+.dr{position:relative;border-radius:30px;overflow:hidden;min-height:560px;display:flex;align-items:flex-end}
+.dr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,13,14,.95) 0%,rgba(13,13,14,.2) 55%,transparent 80%)}
+.dr .in{position:relative;z-index:2;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;width:100%}
+.big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(44px,6vw,80px);line-height:1;color:var(--accT)}
+@media(max-width:700px){.dr .in{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="dr rv"><img src="img/chauffeur.jpg" alt="Autista con valigia accanto al van agli arrivi dell'aeroporto">
+<div class="in"><div><p class="k" data-k="d_k">Sicurezza</p><h2 data-k="d_h">Al volante, un professionista</h2><p data-k="d_p" style="color:#DADADC;max-width:520px">Guida attenta, puntualità e un servizio NCC con licenza e assicurazione, dal primo messaggio all'arrivo.</p></div>
+<div><div class="big"><span id="km">0</span>+</div><div class="mute" data-k="d_km">km di esperienza alla guida</div></div></div></div>
+</div></section>
+
+<style>
+.rev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.rev figure{margin:0;border:1px solid var(--line);border-radius:22px;padding:30px;background:var(--bg2)}
+.rev blockquote{margin:0;font-size:20px;line-height:1.45;font-weight:500}
+.rev figcaption{margin-top:18px;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.rev{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 class="rv" data-k="r_h">Dicono di noi</h2>
+<div class="rev">
+<figure class="rv"><blockquote>«Gentilezza, puntualità, pulizia ad un ottimo prezzo! Grazie ancora»</blockquote><figcaption>Giulia Miorelli · Blogger</figcaption></figure>
+<figure class="rv"><blockquote>«Auto molto bella, spaziosa e pulita! Grazie»</blockquote><figcaption>Dvornik Roman · Designer</figcaption></figure>
+<figure class="rv"><blockquote>«Puntuale, autista molto gentile e educato! Macchina pulitissima!»</blockquote><figcaption>Michella Bombardelli · Negozio abbigliamento</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";color:var(--accT);font-size:26px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:12px 0 0;color:var(--mute)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap faq" id="faq"></div></section>
+
+<style>
+.fin{text-align:center;border-top:1px solid var(--line);position:relative;overflow:hidden}.fin::before{content:"";position:absolute;width:420px;height:445px;right:-80px;bottom:-60px;background:url(img/mark.png) center/contain no-repeat;opacity:.08;pointer-events:none}.fin .wrap{position:relative}
+.fin h2{font-size:clamp(36px,6vw,80px);text-transform:uppercase;margin:10px 0 32px}
+.fin .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{border-top:1px solid var(--line);padding:40px 0 110px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+
+.mob{position:fixed;inset:auto 12px 12px;z-index:60;display:none;gap:8px}
+.mob a{flex:1;justify-content:center;min-height:52px}
+@media(max-width:700px){.mob{display:flex}footer{padding-bottom:96px}}
+</style>
+<section class="band fin" id="contatti"><div class="wrap rv">
+<p class="mute" data-k="fn_k">Ovunque tu stia andando</p>
+<h2 data-k="fn_h">Arriva rilassato.</h2>
+<div class="row"><a class="btn b1" href="https://wa.me/393200651738">WhatsApp · +39 320 065 1738</a><a class="btn b2" href="#prenota" data-k="fn_b">Richiedi un preventivo</a></div>
+</div></section>
+<footer><div class="wrap">
+<div><img src="img/logo.png" alt="Arco Transfer" style="height:44px;width:auto;display:block"><p style="margin:6px 0 0" data-k="ft">Transfer NCC in Italia e all'estero. Partner: Garda Lake Transfer.</p></div>
+<div>Via Luigi Negrelli 2, 38062 Arco (TN)<br>+39 320 065 1738 · transferarco@gmail.com</div>
+<div style="align-self:end;font-size:13px">Made with KEVOT.AI</div>
+</div></footer>
+<div class="mob"><a class="btn b2" href="https://wa.me/393200651738">WhatsApp</a><a class="btn b1" href="#prenota" data-k="cta">Prenota</a></div>
+
+<style>
+.md{position:fixed;inset:0;z-index:90;background:rgba(5,5,6,.7);backdrop-filter:blur(6px);display:none;place-items:center;padding:18px}
+.md.on{display:grid}
+.md .card{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:30px;max-width:520px;width:100%;position:relative}
+.md pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;font:14px/1.5 Manrope,sans-serif;color:var(--mute);max-height:220px;overflow:auto}
+.md .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.md .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.err{color:#F2A091;font-size:14px;grid-column:1/-1;margin:0}
+</style>
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdh"><div class="card">
+<button class="x" id="mx" aria-label="Chiudi">×</button>
+<h3 id="mdh" style="font-size:24px" data-k="m_h">Invia la richiesta</h3>
+<p class="mute" data-k="m_p">Il messaggio è pronto. Aprilo in WhatsApp oppure copialo.</p>
+<pre id="mt"></pre>
+<div class="row"><a class="btn b1" id="mwa" href="#">WhatsApp</a><button class="btn b2" id="mcp" type="button" data-k="m_c">Copia testo</button></div>
+</div></div>
+
+<script src="main.js"></script>
+</body>
+</html>
